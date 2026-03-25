@@ -1,0 +1,589 @@
+table 'Employee Data'
+	lineageTag: 15a329e9-ee3c-4957-a734-4a191ca52b5f
+
+	measure 'Count of Employee' = COUNTROWS('Employee Data')
+		formatString: 0
+		lineageTag: b52d7667-ef97-4778-bdd0-7be78a67471f
+
+	measure 'Attrition Rate' = DIVIDE(COUNTROWS(FILTER('Employee Data', 'Employee Data'[Attrition] = "Yes")),COUNTROWS('Employee Data'),0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d6472bf4-04e7-41a4-8061-d9342fca04a7
+
+	measure 'Attrition Count' =
+			
+			CALCULATE(COUNTROWS('Employee Data'), 'Employee Data'[Attrition] = "Yes")
+		formatString: 0
+		lineageTag: dda917af-f5f7-4783-a10f-36e0fbf30260
+
+	measure 'Avg Age' = AVERAGE('Employee Data'[Age])
+		lineageTag: 32d2340c-92fa-4d49-9709-3200623a48e6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Salary Hike %' = AVERAGE('Employee Data'[EmpLastSalaryHikePercent])
+		lineageTag: 763c22ef-1963-41d2-82b4-658ce6075152
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Years at Company' = AVERAGE('Employee Data'[ExperienceYearsAtThisCompany])
+		lineageTag: 76e28e61-6882-44d6-9358-51c92b141672
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Age
+		dataType: double
+		formatString: 0
+		lineageTag: 1848697a-17d5-4f86-a268-b598b14fe63a
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Employee Data","TableItemName":"Age (groups)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Gender
+		dataType: string
+		lineageTag: 26f89429-5b1e-4298-80a2-33b39a83c8af
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationBackground
+		dataType: string
+		lineageTag: 46a26e2d-172a-4053-80bc-ba660eb75d42
+		summarizeBy: none
+		sourceColumn: EducationBackground
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 21770c5e-6542-410e-b6a8-7a36581599f7
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpDepartment
+		dataType: string
+		lineageTag: 3972af3b-82e9-4364-916e-08d6b87a1e5e
+		summarizeBy: none
+		sourceColumn: EmpDepartment
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobRole
+		dataType: string
+		lineageTag: 3a3a8a30-179f-45e2-95bc-91b93f16028a
+		summarizeBy: none
+		sourceColumn: EmpJobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column BusinessTravelFrequency
+		dataType: string
+		lineageTag: 5e290ab0-4aaf-45da-a44b-da3b2bd50632
+		summarizeBy: none
+		sourceColumn: BusinessTravelFrequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column DistanceFromHome
+		dataType: int64
+		formatString: 0
+		lineageTag: 64a074df-861f-4baa-a3e2-1204819f7836
+		summarizeBy: sum
+		sourceColumn: DistanceFromHome
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpEducationLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d632d6b-b739-4c51-b4df-2f2e52f0551e
+		summarizeBy: sum
+		sourceColumn: EmpEducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpEnvironmentSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 42e6d366-7aff-4d76-9a1b-52f6f1f1b28b
+		summarizeBy: sum
+		sourceColumn: EmpEnvironmentSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpHourlyRate
+		dataType: int64
+		formatString: 0
+		lineageTag: 861960fd-a94d-4288-8ac8-8a9edf936e88
+		summarizeBy: sum
+		sourceColumn: EmpHourlyRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobInvolvement
+		dataType: int64
+		formatString: 0
+		lineageTag: f878cd17-c428-4c37-9bcb-c4045c2c6330
+		summarizeBy: sum
+		sourceColumn: EmpJobInvolvement
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: de260653-c1c8-48d0-ad64-d03dac5c8d11
+		summarizeBy: sum
+		sourceColumn: EmpJobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpJobSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: ed594029-9d34-445c-9af7-331c66d1c864
+		summarizeBy: sum
+		sourceColumn: EmpJobSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column NumCompaniesWorked
+		dataType: int64
+		formatString: 0
+		lineageTag: c88d0763-5060-4987-b6dd-85400249ee15
+		summarizeBy: sum
+		sourceColumn: NumCompaniesWorked
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverTime
+		dataType: string
+		lineageTag: ce6ef774-93a2-46b3-ae5c-757881f557bc
+		summarizeBy: none
+		sourceColumn: OverTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpLastSalaryHikePercent
+		dataType: int64
+		formatString: 0
+		lineageTag: 50a3f29a-647d-4539-ba4f-802be96a07e6
+		summarizeBy: sum
+		sourceColumn: EmpLastSalaryHikePercent
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpRelationshipSatisfaction
+		dataType: int64
+		formatString: 0
+		lineageTag: 335db7cc-2713-4715-9de0-637aed6d5f9a
+		summarizeBy: sum
+		sourceColumn: EmpRelationshipSatisfaction
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWorkExperienceInYears
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e4e22e9-1d46-4b07-b24a-aa113094e535
+		summarizeBy: sum
+		sourceColumn: TotalWorkExperienceInYears
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingTimesLastYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 41a1707b-885a-47ea-9833-f3637c41a317
+		summarizeBy: sum
+		sourceColumn: TrainingTimesLastYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpWorkLifeBalance
+		dataType: int64
+		formatString: 0
+		lineageTag: 2642c9d0-99b1-474c-a252-4459e80b4859
+		summarizeBy: sum
+		sourceColumn: EmpWorkLifeBalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceYearsAtThisCompany
+		dataType: int64
+		formatString: 0
+		lineageTag: 18df77a6-7621-4516-9cb1-19c84a70dc62
+		summarizeBy: sum
+		sourceColumn: ExperienceYearsAtThisCompany
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExperienceYearsInCurrentRole
+		dataType: int64
+		formatString: 0
+		lineageTag: 6877f6a3-1902-4d3a-ae0e-db6cc5fa4807
+		summarizeBy: sum
+		sourceColumn: ExperienceYearsInCurrentRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsSinceLastPromotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 019f6bea-1ae4-4d63-8033-c6f02b2cdd0b
+		summarizeBy: sum
+		sourceColumn: YearsSinceLastPromotion
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearsWithCurrManager
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c1a8d4f-84bc-496d-b313-91ab7026f394
+		summarizeBy: sum
+		sourceColumn: YearsWithCurrManager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attrition
+		dataType: string
+		lineageTag: 85a70879-4d5b-45f7-9998-8c389d285923
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column PerformanceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: bdfecdb2-ca14-4447-b886-99216dac2c4c
+		summarizeBy: sum
+		sourceColumn: PerformanceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column28
+		dataType: string
+		lineageTag: 86099509-cb1d-4503-af6c-e9c92e841eed
+		summarizeBy: none
+		sourceColumn: Column28
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column29
+		dataType: string
+		lineageTag: b576b016-360f-4a07-9078-08ff928b4f49
+		summarizeBy: none
+		sourceColumn: Column29
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column30
+		dataType: string
+		lineageTag: 615aff1a-a6dd-4cf2-9a04-cbe9d685f045
+		summarizeBy: none
+		sourceColumn: Column30
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column31
+		dataType: string
+		lineageTag: 050a4b11-8c9c-4a65-b35f-20f8a0e98348
+		summarizeBy: none
+		sourceColumn: Column31
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column32
+		dataType: string
+		lineageTag: 92f182a4-bb98-491f-9031-0570e64ce131
+		summarizeBy: none
+		sourceColumn: Column32
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column33
+		dataType: string
+		lineageTag: 4bf2b201-b4d0-4f47-8767-0dccc0391bf4
+		summarizeBy: none
+		sourceColumn: Column33
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column34
+		dataType: string
+		lineageTag: f290e190-871a-4a3d-a511-ceec1020bf52
+		summarizeBy: none
+		sourceColumn: Column34
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column35
+		dataType: string
+		lineageTag: 66eee038-de6d-419e-aae5-bcd7647fa010
+		summarizeBy: none
+		sourceColumn: Column35
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column36
+		dataType: string
+		lineageTag: 72d15eee-80ea-4c0d-a94d-92eeab29c856
+		summarizeBy: none
+		sourceColumn: Column36
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column37
+		dataType: string
+		lineageTag: c794f0b3-1530-4ef8-b62b-037f764bafec
+		summarizeBy: none
+		sourceColumn: Column37
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column38
+		dataType: string
+		lineageTag: f9129b88-a1ac-4781-a889-56145de4607a
+		summarizeBy: none
+		sourceColumn: Column38
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column39
+		dataType: string
+		lineageTag: be5d6959-c58b-4034-92b6-48d027b898ea
+		summarizeBy: none
+		sourceColumn: Column39
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column40
+		dataType: string
+		lineageTag: dbec69fc-54ee-4f7f-9759-67c3b04dec56
+		summarizeBy: none
+		sourceColumn: Column40
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column41
+		dataType: string
+		lineageTag: 5ed6e280-39c3-4594-afe6-15c7cbb47252
+		summarizeBy: none
+		sourceColumn: Column41
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column42
+		dataType: string
+		lineageTag: 20aa556a-3cfe-41ed-aa0b-443db1bc4671
+		summarizeBy: none
+		sourceColumn: Column42
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column43
+		dataType: string
+		lineageTag: eadb9f97-f13c-4921-a179-b85d31cbfa7f
+		summarizeBy: none
+		sourceColumn: Column43
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column44
+		dataType: string
+		lineageTag: 7afe81e7-6417-44f9-818d-14beff094bdd
+		summarizeBy: none
+		sourceColumn: Column44
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column45
+		dataType: string
+		lineageTag: f9c5ab78-5e3f-4818-bae2-a929604ec748
+		summarizeBy: none
+		sourceColumn: Column45
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column46
+		dataType: string
+		lineageTag: 5abae823-7f82-4f40-b566-e4a444bcd274
+		summarizeBy: none
+		sourceColumn: Column46
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column47
+		dataType: string
+		lineageTag: fb8d783b-b9ac-4a9e-963f-9bebfda69fc8
+		summarizeBy: none
+		sourceColumn: Column47
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column48
+		dataType: string
+		lineageTag: fbb6f4df-2194-49e2-a839-9760ba74381c
+		summarizeBy: none
+		sourceColumn: Column48
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column49
+		dataType: string
+		lineageTag: bd43ae78-00b2-4ad5-88d1-9f325563de40
+		summarizeBy: none
+		sourceColumn: Column49
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column50
+		dataType: string
+		lineageTag: b0aeb93a-9c6e-4984-be54-0b9de14283ec
+		summarizeBy: none
+		sourceColumn: Column50
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column51
+		dataType: string
+		lineageTag: addd09c1-6f75-4e74-a7d9-4f85193682e0
+		summarizeBy: none
+		sourceColumn: Column51
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column52
+		dataType: string
+		lineageTag: dfb302d8-a9a5-4fb8-87ea-bc721cc50487
+		summarizeBy: none
+		sourceColumn: Column52
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column53
+		dataType: string
+		lineageTag: 7e83831a-866a-4dcc-bafc-210ec0f74d0c
+		summarizeBy: none
+		sourceColumn: Column53
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column54
+		dataType: string
+		lineageTag: 5c72eb3e-5c26-415d-b324-cf1ac4dd8587
+		summarizeBy: none
+		sourceColumn: Column54
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age (groups)' =
+			SWITCH(
+				TRUE,
+				ISBLANK('Employee Data'[Age]),
+				"(Blank)",
+				'Employee Data'[Age] IN {18,
+					19,
+					22,
+					23,
+					24,
+					25,
+					26,
+					27,
+					28,
+					29},
+				"18-29",
+				'Employee Data'[Age] IN {30,
+					31,
+					32,
+					33,
+					34,
+					35,
+					36,
+					37,
+					38,
+					39},
+				"30-39",
+				'Employee Data'[Age] IN {40,
+					41,
+					42,
+					43,
+					44,
+					45,
+					46,
+					47,
+					48,
+					49},
+				"40-49",
+				'Employee Data'[Age] IN {50,
+					51,
+					52,
+					55,
+					56,
+					58,
+					60},
+				"50-60",
+				"Other"
+			)
+		lineageTag: d81f5fe7-498f-4887-b3a6-b80e5ca65e83
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Employee Data"
+				          }
+				        },
+				        "Property": "Age"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"e","Entity":"Employee Data"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"e"}},"Property":"Age"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"18-29","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"e"}},"Property":"Age"}}],"Values":[[{"Literal":{"Value":"18L"}}],[{"Literal":{"Value":"19L"}}],[{"Literal":{"Value":"22L"}}],[{"Literal":{"Value":"23L"}}],[{"Literal":{"Value":"24L"}}],[{"Literal":{"Value":"25L"}}],[{"Literal":{"Value":"26L"}}],[{"Literal":{"Value":"27L"}}],[{"Literal":{"Value":"28L"}}],[{"Literal":{"Value":"29L"}}]]}}},{"DisplayName":"30-39","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"e"}},"Property":"Age"}}],"Values":[[{"Literal":{"Value":"30L"}}],[{"Literal":{"Value":"31L"}}],[{"Literal":{"Value":"32L"}}],[{"Literal":{"Value":"33L"}}],[{"Literal":{"Value":"34L"}}],[{"Literal":{"Value":"35L"}}],[{"Literal":{"Value":"36L"}}],[{"Literal":{"Value":"37L"}}],[{"Literal":{"Value":"38L"}}],[{"Literal":{"Value":"39L"}}]]}}},{"DisplayName":"40-49","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"e"}},"Property":"Age"}}],"Values":[[{"Literal":{"Value":"40L"}}],[{"Literal":{"Value":"41L"}}],[{"Literal":{"Value":"42L"}}],[{"Literal":{"Value":"43L"}}],[{"Literal":{"Value":"44L"}}],[{"Literal":{"Value":"45L"}}],[{"Literal":{"Value":"46L"}}],[{"Literal":{"Value":"47L"}}],[{"Literal":{"Value":"48L"}}],[{"Literal":{"Value":"49L"}}]]}}},{"DisplayName":"50-60","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"e"}},"Property":"Age"}}],"Values":[[{"Literal":{"Value":"50L"}}],[{"Literal":{"Value":"51L"}}],[{"Literal":{"Value":"52L"}}],[{"Literal":{"Value":"55L"}}],[{"Literal":{"Value":"56L"}}],[{"Literal":{"Value":"58L"}}],[{"Literal":{"Value":"60L"}}]]}}},{"DisplayName":"Other"}]}
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age()
+		dataType: string
+		lineageTag: 3d4341e8-915f-4dab-8f8b-f8a18c8678c1
+		summarizeBy: none
+		sourceColumn: Age()
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Employee Data' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("E:\DataScienceAI\PowerBI\main project\INX_Future_Inc_Employee_Performance_Data.xls.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Age", Int64.Type}, {"Gender", type text}, {"EducationBackground", type text}, {"MaritalStatus", type text}, {"EmpDepartment", type text}, {"EmpJobRole", type text}, {"BusinessTravelFrequency", type text}, {"DistanceFromHome", Int64.Type}, {"EmpEducationLevel", Int64.Type}, {"EmpEnvironmentSatisfaction", Int64.Type}, {"EmpHourlyRate", Int64.Type}, {"EmpJobInvolvement", Int64.Type}, {"EmpJobLevel", Int64.Type}, {"EmpJobSatisfaction", Int64.Type}, {"NumCompaniesWorked", Int64.Type}, {"OverTime", type text}, {"EmpLastSalaryHikePercent", Int64.Type}, {"EmpRelationshipSatisfaction", Int64.Type}, {"TotalWorkExperienceInYears", Int64.Type}, {"TrainingTimesLastYear", Int64.Type}, {"EmpWorkLifeBalance", Int64.Type}, {"ExperienceYearsAtThisCompany", Int64.Type}, {"ExperienceYearsInCurrentRole", Int64.Type}, {"YearsSinceLastPromotion", Int64.Type}, {"YearsWithCurrManager", Int64.Type}, {"Attrition", type text}, {"PerformanceRating", Int64.Type}, {"Column28", type any}, {"Column29", type any}, {"Column30", type any}, {"Column31", type any}, {"Column32", type any}, {"Column33", type any}, {"Column34", type any}, {"Column35", type any}, {"Column36", type any}, {"Column37", type any}, {"Column38", type any}, {"Column39", type any}, {"Column40", type any}, {"Column41", type any}, {"Column42", type any}, {"Column43", type any}, {"Column44", type any}, {"Column45", type any}, {"Column46", type any}, {"Column47", type any}, {"Column48", type any}, {"Column49", type any}, {"Column50", type any}, {"Column51", type any}, {"Column52", type any}, {"Column53", type any}, {"Column54", type any}}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Changed Type", "Age()", each if [Age] <= 29 then "18-29" else if [Age] <= 39 then "30-39" else if [Age] <= 49 then "40-49" else if [Age] <= 60 then "50-60" else if [Age] = 61 then "" else null),
+				    #"Replaced Errors" = Table.ReplaceErrorValues(#"Added Conditional Column", {{"Age", 0}}),
+				    #"Replaced Errors1" = Table.ReplaceErrorValues(#"Replaced Errors", {{"Age", 0}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Replaced Errors1",null,0,Replacer.ReplaceValue,{"Age"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value",{{"Age()", type text}}),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Changed Type1", {"Age()"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Errors",{"PerformanceRating"}),
+				    #"Added Custom" = Table.AddColumn(#"Removed Columns", "PerformanceRating", each Number.Round(Number.RandomBetween(1, 4), 0)),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"PerformanceRating", Int64.Type}})
+				in
+				    #"Changed Type2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

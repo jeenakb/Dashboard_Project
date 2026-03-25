@@ -1,0 +1,12 @@
+expression 'Errors in Employee Data' =
+		let
+		Source = #"Employee Data"
+		in
+		    Source
+	lineageTag: a976139f-b58b-484d-8977-de4ce080657b
+	queryGroup: 'Query Errors - 3/24/2026 9:19:45 PM'
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
